@@ -125,6 +125,7 @@ const technologyGroups = [
       { name: "TypeScript", icon: "typescript" },
       { name: "React", icon: "react" },
       { name: "Next.js", icon: "nextjs" },
+      { name: "Vite", icon: "vite" },
       { name: "Blazor", icon: "blazor" },
     ],
   },
@@ -148,16 +149,17 @@ const technologyGroups = [
       { name: "MongoDB", icon: "mongodb" },
       { name: "Redis" },
       { name: "SQL Server", icon: "sqlserver" },
-      { name: "Microsoft Dynamics", icon: "microsoft" },
+      { name: "Microsoft Dynamics" },
+      { name: "HighLevel (GoHighLevel)", icon: "highlevel" },
     ],
   },
   {
     title: "AI integrations",
     tools: [
-      { name: "OpenAI API", icon: "ai-integration" },
+      { name: "OpenAI API", icon: "openai" },
       { name: "Gemini", icon: "googlegemini" },
-      { name: "AssemblyAI", icon: "ai-integration" },
-      { name: "Retell AI", icon: "ai-integration" },
+      { name: "AssemblyAI", icon: "assemblyai" },
+      { name: "Retell AI", icon: "retell" },
       { name: "DigitalOcean Agent Platform", icon: "digitalocean" },
     ],
   },
@@ -191,7 +193,7 @@ const technologyGroups = [
   {
     title: "Development assistants",
     tools: [
-      { name: "Codex", icon: "coding-assistant" },
+      { name: "Codex" },
       { name: "Claude Code", icon: "claude" },
     ],
   },
@@ -228,16 +230,15 @@ export default function Home() {
       <main id="main">
         <section className="hero shell" id="top" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <h1 id="hero-title">
-              Senior <em>Full-Stack Engineer.</em>
-            </h1>
+            <h1 id="hero-title">John Mark Bodegas</h1>
+            <p className="hero-role">Senior Full-Stack Engineer</p>
             <p className="hero-description">
-              I help founders and engineering teams build TypeScript SaaS products. My work spans system architecture,
-              full-stack development, AI integrations, and production deployment.
+              I help founders and engineering teams take TypeScript SaaS products from architecture to production.
+              I bring 5+ years of experience building billing systems, AI workflows, and enterprise software.
             </p>
             <div className="hero-actions">
-              <a className="button button-primary" href="#work">
-                View my experience
+              <a className="button button-primary" href="#selected-work">
+                See selected work
               </a>
               <a className="text-link" href="mailto:johnmarkbodegas041095@gmail.com" data-umami-event="contact_email" data-umami-event-placement="hero">
                 Get in touch
@@ -247,21 +248,95 @@ export default function Home() {
           <div className="hero-panel">
             <Image
               className="panel-photo"
-              src="/JMB.jpg"
+              src="/JMB.webp"
               alt="John Mark Bodegas"
               fill
-              sizes="(max-width: 850px) 100vw, 45vw"
+              sizes="(max-width: 620px) 144px, 320px"
               priority
             />
           </div>
         </section>
 
-        <section className="intro-band" aria-label="Professional summary">
-          <div className="shell intro-inner">
-            <p>
-              I bring <strong>5+ years of software engineering experience</strong> across sports analytics,
-              customer support quality assurance, and enterprise software.
-            </p>
+        <section className="selected-work" id="selected-work" aria-labelledby="selected-work-title">
+          <div className="shell">
+            <div className="section-heading">
+              <h2 id="selected-work-title">Selected work</h2>
+            </div>
+
+            <article className="case-study" id="sports-analytics" aria-labelledby="sports-analytics-title">
+              <div className="case-copy">
+                <h3 id="sports-analytics-title">N-LITE Sports</h3>
+                <p className="case-summary">Sports organizations needed to manage subscriptions by seat and turn player assessments into development plans.</p>
+                <p>I implemented seat-based Stripe billing used by <strong>15 sports organizations</strong>, including academies and professional clubs.</p>
+                <p>I built AI analysis for single or multiple assessment events. I made human review optional so organizations could choose which reports to flag for a second look.</p>
+              </div>
+              <div className="case-visual case-visual-report">
+                <figure className="sample-report">
+                  <figcaption className="sample-report-heading">
+                    <strong>Participant Summary</strong>
+                    <span>Excerpt from a generated report. Identifying details removed.</span>
+                  </figcaption>
+                  <p className="report-context">Soccer assessment</p>
+                  <table className="report-scores">
+                    <caption>Selected KPI Average Scores</caption>
+                    <thead><tr><th scope="col">KPI</th><th scope="col">Score and rating</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Working as a team in defense</th><td>8.56/10 <span>Advanced</span></td></tr>
+                      <tr><th scope="row">Reading the best passing option</th><td>3.76/10 <span>Needs Improvement</span></td></tr>
+                    </tbody>
+                  </table>
+                  <div className="report-feedback">
+                    <h4>Performance Analysis</h4>
+                    <p>Team defending was the strongest result. The player coordinated well with teammates to press and close down space. Identifying the best passing option was a development priority.</p>
+                    <h4>Individual Development Plan</h4>
+                    <p>To improve passing decisions, use 3v2 or 4v3 transition drills to practice choosing a pass, dribble, or shot within two touches.</p>
+                  </div>
+                </figure>
+              </div>
+            </article>
+
+            <article className="case-study" id="support-qa" aria-labelledby="support-qa-title">
+              <div className="case-copy">
+                <h3 id="support-qa-title">Assembled Systems</h3>
+                <p className="case-summary">Support teams needed to review interactions from several platforms and turn evaluations into coaching feedback.</p>
+                <p>I led the architecture and full-stack development. I built a Redis-backed BullMQ queue to process individual recordings or <strong>up to 50 files per batch</strong>.</p>
+                <p>I integrated transcription and built transcript redaction, configurable weighted scoring, and exportable reports with coaching recommendations.</p>
+              </div>
+              <div className="case-visual case-visual-pipeline">
+                <figure className="sample-report">
+                  <figcaption className="sample-report-heading">
+                    <strong>Quality Analytics</strong>
+                    <span>Excerpt from a generated report. Identifying details removed.</span>
+                  </figcaption>
+                  <p className="report-context">Email support evaluation</p>
+                  <p className="report-context">Reported overall score: <strong>75%</strong> · Passed (75% or higher)</p>
+                  <table className="report-scores">
+                    <caption>Selected Metric Scores</caption>
+                    <thead><tr><th scope="col">Metric</th><th scope="col">Effective weight</th><th scope="col">Score</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Professionalism</th><td>20%</td><td>80%</td></tr>
+                      <tr><th scope="row">Resolution Effectiveness</th><td>9%</td><td>0%</td></tr>
+                      <tr><th scope="row">Hold Etiquette</th><td colSpan={2} className="score-not-applicable">Not applicable</td></tr>
+                    </tbody>
+                  </table>
+                  <p className="report-scoring-note">The overall score uses the full evaluation. The report displays weights in whole percentages and redistributes weight from inapplicable criteria.</p>
+                  <div className="report-feedback">
+                    <h4>Resolution Effectiveness</h4>
+                    <p>Resolution Effectiveness received 0% because the customer had already accepted the automated solution before the human agent took over.</p>
+                    <h4>Coaching Priorities</h4>
+                    <p>Review successful resolutions from peers to find ways to help the customer after an automated handoff.</p>
+                  </div>
+                </figure>
+                <div className="qa-workflow">
+                  <p id="qa-workflow-title">Audio recording workflow</p>
+                  <ol className="qa-pipeline" aria-labelledby="qa-workflow-title">
+                    <li>Import and queue</li>
+                    <li>Transcribe and redact</li>
+                    <li>Score and export</li>
+                  </ol>
+                </div>
+              </div>
+            </article>
           </div>
         </section>
 
