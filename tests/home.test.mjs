@@ -23,7 +23,7 @@ test("the hero leads to both case studies before experience", () => {
   assert.match(sections[2][1], /\bid="work"/);
 });
 
-test("the tools list includes Vite and HighLevel with local, matching marks", () => {
+test("every tool has a local mark and the new marks identify the right products", () => {
   const frontend = home.match(/<h3>Frontend<\/h3><ul>([\s\S]*?)<\/ul>/)?.[1] ?? "";
   const dataAndEnterprise = home.match(/<h3>Data &amp; enterprise<\/h3><ul>([\s\S]*?)<\/ul>/)?.[1] ?? "";
   assert.match(frontend, /\/tech\/vite\.svg[^>]*>\s*<span>Vite<\/span>/);
@@ -31,11 +31,28 @@ test("the tools list includes Vite and HighLevel with local, matching marks", ()
   assert.equal(home.match(/<span>Vite<\/span>/g)?.length, 1);
   assert.equal(home.match(/<span>HighLevel \(GoHighLevel\)<\/span>/g)?.length, 1);
 
-  assert.match(home, /<li><span>Microsoft Dynamics<\/span><\/li>/);
-  assert.doesNotMatch(home, /\/tech\/(?:ai-integration|coding-assistant|microsoft)\.svg/);
-  for (const [, icon] of home.matchAll(/<img\b[^>]*\bsrc="\/tech\/([^"/]+\.svg)"/g)) {
+  const tools = home.match(/class="tool-groups">([\s\S]*?)<\/section>/)?.[1] ?? "";
+  const rows = [...tools.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(([, row]) => row);
+  assert.ok(rows.length > 0, "the homepage has a tools list");
+  const marks = new Map();
+  for (const row of rows) {
+    const label = row.match(/<span>([^<]+)<\/span>/)?.[1];
+    assert.ok(label, "each tool has a visible label");
+    const icon = row.match(/<img\b[^>]*\bsrc="\/tech\/([^"/]+\.(?:svg|png))"/)?.[1];
+    assert.ok(icon, `${label} has a local mark`);
     assert.ok(existsSync(new URL(`../out/tech/${icon}`, import.meta.url)), `${icon} exists in the static export`);
+    assert.ok(!marks.has(label), `${label} appears only once`);
+    marks.set(label, icon);
   }
+
+  assert.equal(marks.get("BullMQ"), "bullmq.png");
+  assert.equal(marks.get("Redis"), "redis.png");
+  assert.equal(marks.get("Dynamics 365 Business Central"), "dynamics-business-central.svg");
+  assert.equal(marks.get("Rust"), "rust.svg");
+  assert.equal(marks.get("Internet Computer (ICP)"), "internet-computer.svg");
+  assert.equal(marks.get("DFX (Internet Computer CLI)"), "internet-computer.svg");
+  assert.equal(marks.get("Codex"), "codex.png");
+  assert.doesNotMatch(tools, /\/tech\/(?:ai-integration|coding-assistant|microsoft)\.svg/);
 });
 
 test("the case studies show excerpts with the original scoring and report order", () => {

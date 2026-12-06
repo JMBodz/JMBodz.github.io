@@ -122,87 +122,87 @@ const technologyGroups = [
   {
     title: "Frontend",
     tools: [
-      { name: "TypeScript", icon: "typescript" },
-      { name: "React", icon: "react" },
-      { name: "Next.js", icon: "nextjs" },
-      { name: "Vite", icon: "vite" },
-      { name: "Blazor", icon: "blazor" },
+      { name: "TypeScript", icon: "typescript.svg" },
+      { name: "React", icon: "react.svg" },
+      { name: "Next.js", icon: "nextjs.svg" },
+      { name: "Vite", icon: "vite.svg" },
+      { name: "Blazor", icon: "blazor.svg" },
     ],
   },
   {
     title: "Backend & APIs",
     tools: [
-      { name: "Node.js", icon: "nodejs" },
-      { name: "NestJS", icon: "nestjs" },
-      { name: "BullMQ" },
-      { name: "C#", icon: "csharp" },
-      { name: ".NET", icon: "dotnet" },
-      { name: "ASP.NET Core", icon: "dotnet" },
-      { name: "Python", icon: "python" },
-      { name: "FastAPI", icon: "fastapi" },
+      { name: "Node.js", icon: "nodejs.svg" },
+      { name: "NestJS", icon: "nestjs.svg" },
+      { name: "BullMQ", icon: "bullmq.png" },
+      { name: "C#", icon: "csharp.svg" },
+      { name: ".NET", icon: "dotnet.svg" },
+      { name: "ASP.NET Core", icon: "dotnet.svg" },
+      { name: "Python", icon: "python.svg" },
+      { name: "FastAPI", icon: "fastapi.svg" },
     ],
   },
   {
     title: "Data & enterprise",
     tools: [
-      { name: "PostgreSQL", icon: "postgresql" },
-      { name: "MongoDB", icon: "mongodb" },
-      { name: "Redis" },
-      { name: "SQL Server", icon: "sqlserver" },
-      { name: "Microsoft Dynamics" },
-      { name: "HighLevel (GoHighLevel)", icon: "highlevel" },
+      { name: "PostgreSQL", icon: "postgresql.svg" },
+      { name: "MongoDB", icon: "mongodb.svg" },
+      { name: "Redis", icon: "redis.png" },
+      { name: "SQL Server", icon: "sqlserver.svg" },
+      { name: "Dynamics 365 Business Central", icon: "dynamics-business-central.svg" },
+      { name: "HighLevel (GoHighLevel)", icon: "highlevel.svg" },
     ],
   },
   {
     title: "AI integrations",
     tools: [
-      { name: "OpenAI API", icon: "openai" },
-      { name: "Gemini", icon: "googlegemini" },
-      { name: "AssemblyAI", icon: "assemblyai" },
-      { name: "Retell AI", icon: "retell" },
-      { name: "DigitalOcean Agent Platform", icon: "digitalocean" },
+      { name: "OpenAI API", icon: "openai.svg" },
+      { name: "Gemini", icon: "googlegemini.svg" },
+      { name: "AssemblyAI", icon: "assemblyai.svg" },
+      { name: "Retell AI", icon: "retell.svg" },
+      { name: "DigitalOcean Agent Platform", icon: "digitalocean.svg" },
     ],
   },
   {
     title: "Cloud platforms",
     tools: [
-      { name: "Vercel", icon: "vercel" },
-      { name: "Render", icon: "render" },
-      { name: "DigitalOcean", icon: "digitalocean" },
-      { name: "Google Cloud", icon: "googlecloud" },
-      { name: "Azure", icon: "azure" },
+      { name: "Vercel", icon: "vercel.svg" },
+      { name: "Render", icon: "render.svg" },
+      { name: "DigitalOcean", icon: "digitalocean.svg" },
+      { name: "Google Cloud", icon: "googlecloud.svg" },
+      { name: "Azure", icon: "azure.svg" },
     ],
   },
   {
     title: "Deployment & CI/CD",
     tools: [
-      { name: "Docker", icon: "docker" },
-      { name: "Docker Hub", icon: "docker" },
-      { name: "GitHub", icon: "github" },
-      { name: "GitHub Actions", icon: "githubactions" },
+      { name: "Docker", icon: "docker.svg" },
+      { name: "Docker Hub", icon: "docker.svg" },
+      { name: "GitHub", icon: "github.svg" },
+      { name: "GitHub Actions", icon: "githubactions.svg" },
     ],
   },
   {
     title: "Blockchain",
     tools: [
-      { name: "Rust" },
-      { name: "Internet Computer (ICP)" },
-      { name: "DFX" },
+      { name: "Rust", icon: "rust.svg" },
+      { name: "Internet Computer (ICP)", icon: "internet-computer.svg" },
+      { name: "DFX (Internet Computer CLI)", icon: "internet-computer.svg" },
     ],
   },
   {
     title: "Development assistants",
     tools: [
-      { name: "Codex" },
-      { name: "Claude Code", icon: "claude" },
+      { name: "Codex", icon: "codex.png" },
+      { name: "Claude Code", icon: "claude.svg" },
     ],
   },
   {
     title: "Testing",
     tools: [
-      { name: "Playwright", icon: "playwright" },
-      { name: "Cypress", icon: "cypress" },
-      { name: "Jest", icon: "jest" },
+      { name: "Playwright", icon: "playwright.svg" },
+      { name: "Cypress", icon: "cypress.svg" },
+      { name: "Jest", icon: "jest.svg" },
     ],
   },
 ];
@@ -422,9 +422,7 @@ export default function Home() {
                 <ul>
                   {group.tools.map((tool) => (
                     <li key={tool.name}>
-                      {"icon" in tool && tool.icon && (
-                        <img src={`/tech/${tool.icon}.svg`} width="28" height="28" alt="" aria-hidden="true" />
-                      )}
+                      <img src={`/tech/${tool.icon}`} width="28" height="28" alt="" aria-hidden="true" />
                       <span>{tool.name}</span>
                     </li>
                   ))}
