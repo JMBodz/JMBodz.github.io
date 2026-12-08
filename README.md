@@ -1,6 +1,6 @@
 # John Mark Bodegas — Portfolio
 
-A static Next.js App Router portfolio for the [JMBodz.github.io user site](https://jmbodz.github.io/). Content comes from John Mark Bodegas's CV; the phone number and CV PDF are not published.
+A static Next.js App Router portfolio for the [JMBodz.github.io user site](https://jmbodz.github.io/). Content comes from John Mark Bodegas's CV. The CV PDF stays private. The public WhatsApp contact link includes his approved phone number.
 
 ## Local development
 

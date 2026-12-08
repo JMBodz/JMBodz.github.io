@@ -2,7 +2,7 @@
 
 ## Goal
 
-Use the workspace CV at `files/John Mark Bodegas CV.pdf` and the user's RapidSignal Electronics details as sources for the GitHub profile and a Next.js portfolio at `https://jmbodz.github.io/`. Publish email, LinkedIn, and GitHub links. Keep the phone number and CV PDF private.
+Use the workspace CV at `files/John Mark Bodegas CV.pdf` and the user's RapidSignal Electronics details as sources for the GitHub profile and a Next.js portfolio at `https://jmbodz.github.io/`. Publish email, LinkedIn, GitHub, and WhatsApp links. The public WhatsApp contact link includes the user's approved phone number. Keep the CV PDF private.
 
 ## Work
 

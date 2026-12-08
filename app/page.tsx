@@ -439,9 +439,12 @@ export default function Home() {
               <h2 id="contact-title">Have something<br /><em>in mind?</em></h2>
               <p>Have a product idea or a senior engineering role in mind? I’d be glad to hear from you.</p>
             </div>
-            <a className="contact-link" href="mailto:johnmarkbodegas041095@gmail.com" data-umami-event="contact_email" data-umami-event-placement="contact">
-              Start a conversation <span aria-hidden="true">↗</span>
-            </a>
+            <div className="contact-actions">
+              <a className="button button-primary" href="https://wa.me/639103394419">Chat on WhatsApp</a>
+              <a className="contact-link" href="mailto:johnmarkbodegas041095@gmail.com" data-umami-event="contact_email" data-umami-event-placement="contact">
+                Email me <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
         </section>
       </main>

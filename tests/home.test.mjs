@@ -4,6 +4,13 @@ import test from "node:test";
 
 const home = readFileSync(new URL("../out/index.html", import.meta.url), "utf8");
 
+test("visitors can contact John Mark on WhatsApp or by email", () => {
+  const contact = home.match(/<section\b[^>]*\bid="contact"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(contact, "the homepage has a Contact section");
+  assert.match(contact, /<a\b[^>]*\bhref="https:\/\/wa\.me\/639103394419"[^>]*>\s*Chat on WhatsApp\s*<\/a>/);
+  assert.match(contact, /<a\b[^>]*\bhref="mailto:johnmarkbodegas041095@gmail\.com"[^>]*>\s*Email me\b/);
+});
+
 test("the hero leads to both case studies before experience", () => {
   const main = home.match(/<main\b[^>]*>([\s\S]+?)<\/main>/)?.[1];
   assert.ok(main, "the portfolio has a main landmark");
