@@ -33,6 +33,10 @@ test("the hero leads to both case studies before experience", () => {
   assert.ok(outcomes.includes("Reduced technical risk"));
   assert.ok(outcomes.includes("End-to-end ownership"));
   assert.match(outcomes, /href="#contact"/);
+  assert.match(outcomes, /href="#selected-work"/);
+  assert.equal([...outcomes.matchAll(/<article\b[^>]*class="outcome-card"/g)].length, 8);
+  assert.equal([...outcomes.matchAll(/<span\b[^>]*class="outcome-icon"[^>]*aria-hidden="true"/g)].length, 8);
+  assert.doesNotMatch(outcomes, /<img\b/);
 
   const [, secondSectionAttributes, selectedWork] = sections[2];
   assert.match(secondSectionAttributes, /\bid="selected-work"/);
