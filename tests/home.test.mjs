@@ -16,18 +16,31 @@ test("the hero leads to both case studies before experience", () => {
   assert.ok(main, "the portfolio has a main landmark");
 
   const sections = [...main.matchAll(/<section\b([^>]*)>([\s\S]+?)<\/section>/g)];
-  assert.ok(sections.length >= 3, "the page includes the hero, selected work, and experience");
+  assert.ok(sections.length >= 4, "the page includes the hero, business outcomes, selected work, and experience");
   const [, firstSectionAttributes, hero] = sections[0];
   assert.match(firstSectionAttributes, /\bid="top"/);
   assert.match(hero, /<a\b[^>]*href="#selected-work"[^>]*>\s*See selected work\s*<\/a>/);
 
-  const [, secondSectionAttributes, selectedWork] = sections[1];
+  const [, outcomesAttributes, outcomes] = sections[1];
+  assert.match(outcomesAttributes, /\bid="outcomes"/);
+  assert.match(outcomes, /What you can expect when working with me\./);
+  assert.ok(outcomes.includes("Faster product delivery"));
+  assert.ok(outcomes.includes("Operational efficiency"));
+  assert.ok(outcomes.includes("Business growth"));
+  assert.ok(outcomes.includes("Cost optimization"));
+  assert.ok(outcomes.includes("Intelligent automation"));
+  assert.ok(outcomes.includes("Long-term scalability"));
+  assert.ok(outcomes.includes("Reduced technical risk"));
+  assert.ok(outcomes.includes("End-to-end ownership"));
+  assert.match(outcomes, /href="#contact"/);
+
+  const [, secondSectionAttributes, selectedWork] = sections[2];
   assert.match(secondSectionAttributes, /\bid="selected-work"/);
   assert.match(selectedWork, /N-LITE Sports/);
   assert.match(selectedWork, /15 sports organizations/);
   assert.match(selectedWork, /Assembled Systems/);
   assert.match(selectedWork, /up to 50 files per batch/);
-  assert.match(sections[2][1], /\bid="work"/);
+  assert.match(sections[3][1], /\bid="work"/);
 });
 
 test("every tool has a local mark and the new marks identify the right products", () => {
