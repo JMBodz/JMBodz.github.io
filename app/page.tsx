@@ -91,6 +91,41 @@ const experience: Experience[] = [
   },
 ];
 
+const businessOutcomes = [
+  {
+    title: "Faster product delivery",
+    description: "Turn your ideas into production-ready software with a focused MVP and a practical delivery plan.",
+  },
+  {
+    title: "Operational efficiency",
+    description: "Reduce manual work by automating repetitive tasks and connecting your existing business systems.",
+  },
+  {
+    title: "Business growth",
+    description: "Enable new revenue opportunities with digital products, subscriptions, and payment integrations.",
+  },
+  {
+    title: "Cost optimization",
+    description: "Balance development, infrastructure, and maintenance costs with practical technology choices.",
+  },
+  {
+    title: "Intelligent automation",
+    description: "Use AI to turn business data into useful insights, reports, and actionable recommendations.",
+  },
+  {
+    title: "Long-term scalability",
+    description: "Get reliable, maintainable software designed to evolve as your business and customer base grow.",
+  },
+  {
+    title: "Reduced technical risk",
+    description: "Limit avoidable complexity, technical debt, and delivery risks through thoughtful engineering.",
+  },
+  {
+    title: "End-to-end ownership",
+    description: "Work with a technical partner who takes responsibility from requirements and architecture to deployment.",
+  },
+];
+
 const capabilities = [
   {
     number: "01",
@@ -255,6 +290,27 @@ export default function Home() {
               priority
             />
           </div>
+        </section>
+
+        <section className="outcomes-section shell" id="outcomes" aria-labelledby="outcomes-title">
+          <div className="section-heading">
+            <div>
+              <p className="section-kicker">The value I bring</p>
+              <h2 id="outcomes-title">What you can expect when working with me.</h2>
+            </div>
+          </div>
+          <p className="outcomes-intro">
+            I turn business challenges into practical software solutions that improve efficiency, enable growth, and create long-term value.
+          </p>
+          <div className="outcomes-grid">
+            {businessOutcomes.map((item) => (
+              <article className="outcome-card" key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </article>
+            ))}
+          </div>
+          <a className="text-link outcomes-link" href="#contact">Discuss your business goals <span aria-hidden="true">→</span></a>
         </section>
 
         <section className="selected-work" id="selected-work" aria-labelledby="selected-work-title">
