@@ -39,6 +39,8 @@ jobs:
         run: pnpm typecheck
       - name: Build static site
         run: pnpm build
+      - name: Test static export
+        run: pnpm test
       - uses: actions/upload-pages-artifact@v4
         with:
           path: out

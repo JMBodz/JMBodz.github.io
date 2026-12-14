@@ -91,6 +91,49 @@ const experience: Experience[] = [
   },
 ];
 
+const businessOutcomes = [
+  {
+    title: "Faster product delivery",
+    description: "Launch a focused first version of your product and start learning from real customers sooner.",
+    iconPath: "M13 3 4 14h7l-1 7 10-12h-7l1-6Z",
+  },
+  {
+    title: "Operational efficiency",
+    description: "Spend less time on repetitive tasks by automating workflows and connecting your business systems.",
+    iconPath: "M4 7h9m-3-3 3 3-3 3M20 17h-9m3-3-3 3 3 3M4 12v5h3M20 12V7h-3",
+  },
+  {
+    title: "Business growth",
+    description: "Create new revenue opportunities with digital products, subscriptions, and payment integrations.",
+    iconPath: "M3 17l6-6 4 4 8-9m-6 0h6v6",
+  },
+  {
+    title: "Cost optimization",
+    description: "Keep development, hosting, and maintenance costs in balance with practical technology choices.",
+    iconPath: "M3 7h18v13H3zM3 7l14-4v4m0 6h4v3h-4z",
+  },
+  {
+    title: "Intelligent automation",
+    description: "Turn business data into useful reports, insights, and recommendations with practical AI.",
+    iconPath: "M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z",
+  },
+  {
+    title: "Long-term scalability",
+    description: "Build on software that can evolve as your customer base and business needs grow.",
+    iconPath: "M12 3 3 8l9 5 9-5-9-5ZM3 12l9 5 9-5M3 16l9 5 9-5",
+  },
+  {
+    title: "Reduced technical risk",
+    description: "Reduce avoidable rework and complexity through thoughtful architecture and engineering practices.",
+    iconPath: "M12 3 4 6v6c0 5 4 8 8 9 4-1 8-4 8-9V6l-8-3Zm-4 9 3 3 5-6",
+  },
+  {
+    title: "End-to-end ownership",
+    description: "Have a dependable technical partner from planning and development through deployment.",
+    iconPath: "M3 12h5l3 3 4-4 6 6M3 12l3-6 5 1 3-2 7 5v7M3 12v5l4 2m4-4 4 4 2-2",
+  },
+];
+
 const capabilities = [
   {
     number: "01",
@@ -254,6 +297,37 @@ export default function Home() {
               sizes="(max-width: 620px) 144px, 320px"
               priority
             />
+          </div>
+        </section>
+
+        <section className="outcomes-section shell" id="outcomes" aria-labelledby="outcomes-title">
+          <div className="section-heading">
+            <div>
+              <p className="section-kicker">The value I bring</p>
+              <h2 id="outcomes-title">What you can expect when working with me.</h2>
+            </div>
+          </div>
+          <p className="outcomes-intro">
+            I turn business challenges into practical software solutions that improve efficiency, enable growth, and create long-term value.
+          </p>
+          <div className="outcomes-grid">
+            {businessOutcomes.map((item) => (
+              <article className="outcome-card" key={item.title}>
+                <span className="outcome-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" focusable="false">
+                    <path d={item.iconPath} />
+                  </svg>
+                </span>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="outcomes-actions">
+            <a className="button button-primary" href="#contact">Discuss your business goals <span aria-hidden="true">→</span></a>
+            <a className="text-link" href="#selected-work">See the results in practice <span aria-hidden="true">↓</span></a>
           </div>
         </section>
 
